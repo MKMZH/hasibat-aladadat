@@ -1,0 +1,13 @@
+plugins { id 'com.android.application' }
+def ks = new Properties()
+def ksFile = file("$rootDir/keystore.properties")
+if (ksFile.exists()) ksFile.withInputStream { ks.load(it) }
+android {
+  namespace 'com.mkm.electricitybill'
+  compileSdk 35
+  defaultConfig { applicationId 'com.mkm.electricitybill'; minSdk 29; targetSdk 35; versionCode 3; versionName '2.1' }
+  if (ksFile.exists()) signingConfigs { release { storeFile file('release.jks'); storePassword ks.storePassword; keyAlias ks.keyAlias; keyPassword ks.storePassword } }
+  buildTypes { release { if (ksFile.exists()) signingConfig signingConfigs.release; minifyEnabled false } }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies { implementation 'androidx.core:core:1.15.0' }

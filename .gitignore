@@ -1,0 +1,9 @@
+.gradle/
+build/
+local.properties
+# مفتاح التوقيع سري وما ينرفع أبدًا
+*.jks
+*.keystore
+keystore.properties
+.idea/
+*.iml
